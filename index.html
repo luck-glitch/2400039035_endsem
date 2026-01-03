@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Portal</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+    }
+
+    .container {
+      width: 300px;
+      margin: 100px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 5px;
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 10px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 8px;
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    #error {
+      color: red;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div class="container" id="loginPage">
+    <h2>Student Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="error"></p>
+  </div>
+
+  <!-- DASHBOARD PAGE -->
+  <div class="container" id="dashboardPage" style="display:none;">
+    <h2>Dashboard</h2>
+    <p>Welcome! You are logged in.</p>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    // Check authentication on page load
+    window.onload = function () {
+      const isAuth = localStorage.getItem("isAuthenticated");
+      if (isAuth === "true") {
+        showDashboard();
+      } else {
+        showLogin();
+      }
+    };
+
+    function login() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      // Demo credentials
+      if (username === "student" && password === "1234") {
+        localStorage.setItem("isAuthenticated", "true");
+        showDashboard();
+      } else {
+        document.getElementById("error").innerText = "Invalid login details";
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("isAuthenticated");
+      showLogin();
+    }
+
+    function showDashboard() {
+      document.getElementById("loginPage").style.display = "none";
+      document.getElementById("dashboardPage").style.display = "block";
+    }
+
+    function showLogin() {
+      document.getElementById("loginPage").style.display = "block";
+      document.getElementById("dashboardPage").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
